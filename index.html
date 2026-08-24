@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bible Battle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="screen active">
+      <div class="brand">📖</div>
+      <h1>Bible Battle</h1>
+      <p class="tagline">A fast, friendly Bible competition for your crew.</p>
+      <div class="card">
+        <button id="showCreate" class="primary">Create Competition</button>
+        <button id="showJoin" class="secondary">Join Competition</button>
+      </div>
+      <p class="small">V2 starter • Realtime multiplayer powered by Supabase</p>
+    </section>
+
+    <section id="create" class="screen">
+      <div class="topbar"><button class="back" data-screen="home">←</button><span>Create Competition</span></div>
+      <div class="card">
+        <label>Host name<input id="hostName" maxlength="20" placeholder="Your name"></label>
+        <label>Competition title<input id="title" maxlength="50" value="Bible Battle"></label>
+        <label>Topic / book<input id="topic" maxlength="60" value="General Bible Knowledge"></label>
+        <div class="grid2">
+          <label>Questions<select id="questionCount"><option>10</option><option selected>20</option><option>30</option></select></label>
+          <label>Time limit<select id="duration"><option value="180">3 min</option><option value="300" selected>5 min</option><option value="600">10 min</option><option value="900">15 min</option></select></label>
+        </div>
+        <label>Difficulty<select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+        <button id="createRoom" class="primary">Create Room</button>
+        <p id="createError" class="error"></p>
+      </div>
+    </section>
+
+    <section id="join" class="screen">
+      <div class="topbar"><button class="back" data-screen="home">←</button><span>Join Competition</span></div>
+      <div class="card">
+        <label>Your name<input id="playerName" maxlength="20" placeholder="Your name"></label>
+        <label>Room code<input id="roomCode" maxlength="8" placeholder="e.g. B7K29" class="code"></label>
+        <button id="joinRoom" class="primary">Join Room</button>
+        <p id="joinError" class="error"></p>
+      </div>
+    </section>
+
+    <section id="lobby" class="screen">
+      <div class="topbar"><span>Lobby</span><span id="lobbyCode" class="pill"></span></div>
+      <div class="card centre">
+        <h2 id="lobbyTitle">Bible Battle</h2>
+        <p id="lobbyInfo"></p>
+        <div id="playerList" class="players"></div>
+        <button id="startBattle" class="primary hidden">Start Battle</button>
+        <p id="lobbyStatus" class="small"></p>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen">
+      <div class="quiz-head">
+        <div><span id="quizTitle">Bible Battle</span><strong id="timer">05:00</strong></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <p id="questionNumber"></p>
+      </div>
+      <div class="card">
+        <h2 id="questionText"></h2>
+        <div id="answers" class="answers"></div>
+        <div class="quiz-foot">
+          <span id="score">Score: 0</span>
+          <button id="nextQuestion" class="secondary hidden">Next</button>
+        </div>
+      </div>
+      <div class="card compact"><h3>Live leaderboard</h3><div id="liveBoard"></div></div>
+    </section>
+
+    <section id="results" class="screen">
+      <div class="brand">🏆</div>
+      <h1>Battle Complete!</h1>
+      <div class="card centre">
+        <div id="myResult"></div>
+        <h2>Final Rankings</h2>
+        <div id="finalBoard"></div>
+        <button class="primary" onclick="location.reload()">Back to Home</button>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
