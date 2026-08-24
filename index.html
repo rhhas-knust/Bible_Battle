@@ -1,91 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bible Battle</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <main class="app">
-    <section id="home" class="screen active">
-      <div class="brand">📖</div>
-      <h1>Bible Battle</h1>
-      <p class="tagline">A fast, friendly Bible competition for your crew.</p>
-      <div class="card">
-        <button id="showCreate" class="primary">Create Competition</button>
-        <button id="showJoin" class="secondary">Join Competition</button>
-      </div>
-      <p class="small">V2 starter • Realtime multiplayer powered by Supabase</p>
-    </section>
-
-    <section id="create" class="screen">
-      <div class="topbar"><button class="back" data-screen="home">←</button><span>Create Competition</span></div>
-      <div class="card">
-        <label>Host name<input id="hostName" maxlength="20" placeholder="Your name"></label>
-        <label>Competition title<input id="title" maxlength="50" value="Bible Battle"></label>
-        <label>Topic / book<input id="topic" maxlength="60" value="General Bible Knowledge"></label>
-        <div class="grid2">
-          <label>Questions<select id="questionCount"><option>10</option><option selected>20</option><option>30</option></select></label>
-          <label>Time limit<select id="duration"><option value="180">3 min</option><option value="300" selected>5 min</option><option value="600">10 min</option><option value="900">15 min</option></select></label>
-        </div>
-        <label>Difficulty<select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
-        <button id="createRoom" class="primary">Create Room</button>
-        <p id="createError" class="error"></p>
-      </div>
-    </section>
-
-    <section id="join" class="screen">
-      <div class="topbar"><button class="back" data-screen="home">←</button><span>Join Competition</span></div>
-      <div class="card">
-        <label>Your name<input id="playerName" maxlength="20" placeholder="Your name"></label>
-        <label>Room code<input id="roomCode" maxlength="8" placeholder="e.g. B7K29" class="code"></label>
-        <button id="joinRoom" class="primary">Join Room</button>
-        <p id="joinError" class="error"></p>
-      </div>
-    </section>
-
-    <section id="lobby" class="screen">
-      <div class="topbar"><span>Lobby</span><span id="lobbyCode" class="pill"></span></div>
-      <div class="card centre">
-        <h2 id="lobbyTitle">Bible Battle</h2>
-        <p id="lobbyInfo"></p>
-        <div id="playerList" class="players"></div>
-        <button id="startBattle" class="primary hidden">Start Battle</button>
-        <p id="lobbyStatus" class="small"></p>
-      </div>
-    </section>
-
-    <section id="quiz" class="screen">
-      <div class="quiz-head">
-        <div><span id="quizTitle">Bible Battle</span><strong id="timer">05:00</strong></div>
-        <div class="progress"><span id="progressBar"></span></div>
-        <p id="questionNumber"></p>
-      </div>
-      <div class="card">
-        <h2 id="questionText"></h2>
-        <div id="answers" class="answers"></div>
-        <div class="quiz-foot">
-          <span id="score">Score: 0</span>
-          <button id="nextQuestion" class="secondary hidden">Next</button>
-        </div>
-      </div>
-      <div class="card compact"><h3>Live leaderboard</h3><div id="liveBoard"></div></div>
-    </section>
-
-    <section id="results" class="screen">
-      <div class="brand">🏆</div>
-      <h1>Battle Complete!</h1>
-      <div class="card centre">
-        <div id="myResult"></div>
-        <h2>Final Rankings</h2>
-        <div id="finalBoard"></div>
-        <button class="primary" onclick="location.reload()">Back to Home</button>
-      </div>
-    </section>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
-</body>
-</html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b2a"><title>Bible Battle V3</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="app">
+  <section id="home" class="screen active"><header class="mast"><span class="mark">BB</span><span class="eyebrow">HASTECH SOLUTIONS / 2026</span></header><h1>Bible<br><em>Battle</em></h1><p class="tagline">A room for Scripture, strategy, and a little friendly pressure.</p><div class="home-actions"><button id="showCreate" class="primary">Create competition</button><button id="showJoin" class="secondary">Join a room</button><button id="showBank" class="text-button">Open question bank</button></div><p class="credit">Created by HASTECH Solutions<br>© 2026 HASTECH Solutions</p></section>
+  <section id="create" class="screen"><div class="topbar"><button class="back icon-button" data-screen="home" aria-label="Back">←</button><span>Competition setup</span></div><div class="card"><div class="section-kicker">BUILD YOUR ROUND</div><label>Host name<input id="hostName" maxlength="20" placeholder="Your name"></label><label>Competition title<input id="title" maxlength="50" value="Bible Battle"></label><div class="grid2"><label>Bible book<select id="book"><option value="">Any book</option><option>Genesis</option><option>Exodus</option><option>Matthew</option><option>John</option><option>Acts</option><option>Romans</option><option>1 Samuel</option><option>Jonah</option><option>Daniel</option></select></label><label>Topic<input id="topic" maxlength="60" value="General Bible Knowledge"></label></div><div class="grid3"><label>From chapter<input id="chapterFrom" type="number" min="1" placeholder="Any"></label><label>To chapter<input id="chapterTo" type="number" min="1" placeholder="Any"></label><label>Questions<select id="questionCount"><option>10</option><option selected>20</option><option>30</option></select></label></div><div class="grid2"><label>Difficulty<select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label><label>Time limit<select id="duration"><option value="180">3 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option><option value="900">15 minutes</option></select></label></div><label class="check"><input id="randomise" type="checkbox" checked> Randomise question order</label><button id="createRoom" class="primary">Create room</button><p id="createError" class="error"></p></div></section>
+  <section id="join" class="screen"><div class="topbar"><button class="back icon-button" data-screen="home" aria-label="Back">←</button><span>Join a room</span></div><div class="card"><div class="section-kicker">STEP INTO THE ROUND</div><label>Your name<input id="playerName" maxlength="20" placeholder="Your name"></label><label>Room code<input id="roomCode" maxlength="8" placeholder="e.g. B7K29" class="code"></label><button id="joinRoom" class="primary">Join room</button><p id="joinError" class="error"></p></div></section>
+  <section id="lobby" class="screen"><div class="topbar"><span>Waiting room</span><span id="lobbyCode" class="pill"></span></div><div class="card"><div class="section-kicker">ROOM READY</div><h2 id="lobbyTitle">Bible Battle</h2><p id="lobbyInfo"></p><div id="playerList" class="players"></div><button id="startBattle" class="primary hidden">Start battle</button><p id="lobbyStatus" class="small"></p></div></section>
+  <section id="quiz" class="screen"><div class="quiz-head"><div><span id="quizTitle">Bible Battle</span><strong id="timer">05:00</strong></div><div class="progress"><span id="progressBar"></span></div><p id="questionNumber"></p></div><div class="card"><h2 id="questionText"></h2><div id="answers" class="answers"></div><div id="answerNote" class="answer-note"></div><div class="quiz-foot"><span id="score">0 pts</span><span id="streak">0 streak</span><button id="nextQuestion" class="secondary hidden">Next</button></div></div><div class="card compact"><div class="card-heading"><h3>Live leaderboard</h3><span id="connectionStatus" class="status">Connected</span></div><div id="liveBoard"></div></div></section>
+  <section id="results" class="screen"><div class="mast"><span class="mark">BB</span><span class="eyebrow">FINAL SCORE</span></div><h1>Battle<br><em>complete</em></h1><div class="card"><div id="myResult" class="result"></div><h2>Final rankings</h2><div id="finalBoard"></div><button class="primary" onclick="location.reload()">Back to home</button></div></section>
+  <section id="bank" class="screen"><div class="topbar"><button class="back icon-button" data-screen="home" aria-label="Back">←</button><span>Question bank</span></div><div class="card"><div class="card-heading"><div><div class="section-kicker">CONTENT DESK</div><h2>Questions</h2></div><div><button id="addQuestion" class="secondary compact-button">Add question</button><button id="importPdf" class="secondary compact-button">Import PDF</button></div></div><div class="grid2"><input id="bankSearch" placeholder="Search questions..."><select id="bankDifficulty"><option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div><div id="questionEditor" class="review-item hidden"><label>Question<textarea id="editQuestion"></textarea></label><label>Options, one per line<textarea id="editOptions"></textarea></label><div class="grid2"><label>Answer<select id="editAnswer"><option>A</option><option>B</option><option>C</option><option>D</option></select></label><label>Difficulty<select id="editDifficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label></div><div class="grid2"><label>Topic<input id="editTopic"></label><label>Reference<input id="editReference"></label></div><label>Explanation<textarea id="editExplanation"></textarea></label><button id="saveQuestion" class="primary">Save question</button><button id="cancelEdit" class="text-button">Cancel</button></div><div id="questionBank" class="bank-list"></div><div id="bankMessage" class="small"></div></div></section>
+  <section id="review" class="screen"><div class="topbar"><button id="cancelReview" class="icon-button" aria-label="Back">←</button><span>Review import</span></div><div class="card"><div class="section-kicker">PDF IMPORT / CONFIRMATION</div><h2>Check every question</h2><p class="small">Parsed questions stay here until you confirm the import.</p><div id="reviewList"></div><button id="confirmImport" class="primary">Confirm and import</button><p id="reviewMessage" class="error"></p></div></section>
+</main><input id="pdfFile" type="file" accept="application/pdf" class="hidden"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script><script src="js/config.js"></script><script src="js/app.js"></script></body></html>
